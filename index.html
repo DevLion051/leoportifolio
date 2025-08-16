@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leonardo Buttinger de Moura — Portifolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- AOS (scroll reveal) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --bg:#0b1020; --card:#0f1724; --accent:#6ee7b7; --muted:#9aa4b2; --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#051024 0%, #07122a 60%);color:#e6eef6}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1100px;margin:32px auto;padding:24px}
+
+    /* Header / Hero */
+    .hero{display:flex;gap:24px;align-items:center}
+    .avatar{width:160px;height:160px;border-radius:18px;overflow:hidden;flex:0 0 160px;background:linear-gradient(135deg,#1f2937,#0b1220);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.04)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .hero-content h1{font-size:32px;margin:0 0 6px}
+    .hero-content p.lead{margin:0;color:var(--muted)}
+    .cta{margin-top:12px;display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:12px;background:var(--accent);color:#022;cursor:pointer;border:none;font-weight:600}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Skills */
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+    .skill{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .skill h4{margin:0 0 8px}
+    .bar{height:8px;background:var(--glass);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa);width:50%}
+
+    /* Experience */
+    .timeline{margin-top:20px;display:grid;gap:10px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card h3{margin:0 0 6px}
+    .card p{margin:0;color:var(--muted)}
+
+    /* Portfolio gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+    .thumb{height:120px;border-radius:8px;overflow:hidden;background:var(--glass-2);display:flex;align-items:center;justify-content:center}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+
+    /* Contact */
+    .contact{display:flex;gap:12px;align-items:center;margin-top:18px}
+    .contact a{display:inline-flex;gap:8px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+
+    /* Footer */
+    footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small screens */
+    @media (max-width:800px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .skills{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+
+    /* typing */
+    .typing{color:var(--accent);font-weight:700}
+
+    /* dark mode toggle */
+    .top-actions{display:flex;gap:8px;align-items:center;margin-bottom:12px;justify-content:flex-end}
+    .toggle{padding:8px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+
+  </style>
+</head>
+<body>
+  <div class="container" id="page">
+    <div class="top-actions">
+      <div class="toggle" id="toggleTheme" title="Alternar modo">🌓</div>
+    </div>
+
+    <header class="hero" data-aos="fade-up">
+      <div class="avatar">
+        <!-- substitua src pelo seu rosto -->
+        <img id="profileImg" src="src/minha foto.jpg" alt="Leonardo" />
+      </div>
+      <div class="hero-content">
+        <h1>Leonardo Buttinger de Moura</h1>
+        <p class="lead">22 anos • Engenharia de Software (Uninter) • <span id="typing" class="typing"></span></p>
+
+        <div class="cta">
+          <button class="btn" id="downloadCV"><i class="fa fa-download"></i>&nbsp; Baixar Currículo</button>
+          <button class="btn ghost" id="contactBtn">Entrar em contato</button>
+        </div>
+
+        <div class="skills" style="margin-top:14px">
+          <div class="skill" data-aos="fade-right" data-aos-delay="80">
+            <h4>Gestão de Tráfego Pago</h4>
+            <p style="margin:0 0 6px;color:var(--muted)">Facebook Ads · Instagram Ads — destaque</p>
+            <div class="bar"><i style="width:92%"></i></div>
+          </div>
+
+          <div class="skill" data-aos="fade-left" data-aos-delay="160">
+            <h4>JavaScript & Integrações</h4>
+            <p style="margin:0 0 6px;color:var(--muted)">Desenvolvimento amador com IA & APIs</p>
+            <div class="bar"><i style="width:70%"></i></div>
+          </div>
+
+          <div class="skill" data-aos="fade-right" data-aos-delay="240">
+            <h4>Pacote Office</h4>
+            <p style="margin:0 0 6px;color:var(--muted)">Excel, PowerPoint, Word — avançado</p>
+            <div class="bar"><i style="width:88%"></i></div>
+          </div>
+
+          <div class="skill" data-aos="fade-left" data-aos-delay="320">
+            <h4>Marketplaces / Dropshipping</h4>
+            <p style="margin:0 0 6px;color:var(--muted)">Experiência prática no mercado digital</p>
+            <div class="bar"><i style="width:80%"></i></div>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <main>
+      <section class="timeline" data-aos="fade-up" style="margin-top:18px">
+        <div class="card">
+          <h3>Gestor de Tráfego — Freelance</h3>
+          <p>Criação, otimização e escalar campanhas em Facebook/Instagram com foco em ROAS e CPL. A/B tests, segmentação e pixel/event tracking.</p>
+        </div>
+
+        <div class="card">
+          <h3>Desenvolvedor (JavaScript)</h3>
+          <p>Desenvolvimento de automações simples com integrações de IA e APIs (n8n, Z-API, Wize.bot) e pequenos projetos web.</p>
+        </div>
+
+        <div class="card">
+          <h3>Consultor de E-commerce / Dropshipping</h3>
+          <p>Montagem e otimização de lojas, integração de gateways, produto & logística — foco em conversão.</p>
+        </div>
+      </section>
+
+      <section data-aos="fade-up">
+        <h2 style="margin-top:20px">Portfólio</h2>
+        <div class="gallery">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=60&auto=format&fit=crop" alt="proj1"></div>
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=60&auto=format&fit=crop" alt="proj2"></div>
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=60&auto=format&fit=crop" alt="proj3"></div>
+        </div>
+      </section>
+
+      <section data-aos="fade-up">
+        <h2 style="margin-top:20px">Contatos</h2>
+        <div class="contact">
+          <a href="https://wa.me/SEU_NUMERO" target="_blank"><i class="fa fa-whatsapp"></i> WhatsApp</a>
+          <a href="#" id="igLink"><i class="fa fa-instagram"></i> Instagram</a>
+          <a href="#" id="liLink"><i class="fa fa-linkedin"></i> LinkedIn</a>
+          <a href="#" id="gitLink"><i class="fa fa-github"></i> GitHub</a>
+        </div>
+
+        <form id="contactForm" style="margin-top:12px;display:none">
+          <input type="text" id="nome" placeholder="Seu nome" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);width:100%;margin-bottom:8px;background:transparent;color:inherit">
+          <input type="email" id="email" placeholder="Seu email" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);width:100%;margin-bottom:8px;background:transparent;color:inherit">
+          <textarea id="mensagem" placeholder="Mensagem" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);width:100%;background:transparent;color:inherit"></textarea>
+          <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" type="button" id="sendMsg">Enviar</button><button class="btn ghost" id="cancelMsg" type="button">Cancelar</button></div>
+        </form>
+      </section>
+
+    </main>
+
+    <footer>
+      Feito por Leonardo • Engenharia de Software (Uninter) • Inglês intermediário
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({duration:700,once:true});
+
+    // typing effect
+    const phrases = ["Gestor de Tráfego Pago","Desenvolvedor JavaScript","Integrações com IA","Especialista em Ads"]
+    let idx = 0, iChar = 0, forward = true; const el = document.getElementById('typing');
+    function tick(){
+      const cur = phrases[idx];
+      if(forward){ iChar++; if(iChar>cur.length){ forward=false; setTimeout(tick,900); return } }
+      else{ iChar--; if(iChar<0){ forward=true; idx=(idx+1)%phrases.length } }
+      el.textContent = cur.slice(0,iChar);
+      setTimeout(tick, forward?80:40);
+    }
+    tick();
+
+    // contact form toggle
+    document.getElementById('contactBtn').addEventListener('click', ()=>{
+      document.getElementById('contactForm').style.display = 'block';
+      document.getElementById('contactForm').scrollIntoView({behavior:'smooth'});
+    });
+    document.getElementById('cancelMsg').addEventListener('click', ()=>{
+      document.getElementById('contactForm').style.display = 'none';
+    });
+
+    // fake CV download (generate PDF from page) - simple approach
+    document.getElementById('downloadCV').addEventListener('click', ()=>{
+      window.print();
+    });
+
+    // small theme toggle
+    const toggle = document.getElementById('toggleTheme');
+    toggle.addEventListener('click', ()=>{
+      document.documentElement.style.setProperty('--bg', document.documentElement.style.getPropertyValue('--bg') ? '' : '');
+      // simple invert using filter
+      if(document.body.style.filter){ document.body.style.filter=''; } else { document.body.style.filter='invert(0.02) hue-rotate(180deg)'; }
+    });
+
+    // placeholders - replace with your links
+    document.getElementById('igLink').href = 'https://instagram.com/seuusuario';
+    document.getElementById('liLink').href = 'https://www.linkedin.com/in/seuusuario/';
+    document.getElementById('gitLink').href = 'https://github.com/seuusuario';
+
+    // allow changing profile image by clicking
+    document.getElementById('profileImg').addEventListener('click', ()=>{
+      const url = prompt('Cole a URL da sua foto (ou deixe em branco):');
+      if(url) document.getElementById('profileImg').src = url;
+    });
+
+  </script>
+</body>
+</html>
